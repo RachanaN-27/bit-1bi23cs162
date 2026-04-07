@@ -1,0 +1,37 @@
+pipeline{
+any agent
+tools {
+maven 'Maven'
+jdk 'JDK'
+}
+stages {
+stage('checkout'){
+steps{
+git-branch:'master', url:'https://github.com/RachanaN-27/bit-1bi23cs162.git'
+}
+}
+stage('build'){
+steps{
+sh 'mvn compile'
+}
+}
+stage('test'){
+steps{
+sh 'mvn clean install'
+}
+}
+stage('run application'){
+steps{
+sh 'java -jar target/bit-my-maven-app-1.0-SNAPSHOT.jar'
+}
+}
+}
+post{
+success{
+echo "build and run successful"
+}
+failure{
+echo "Failure"
+}
+}
+}
